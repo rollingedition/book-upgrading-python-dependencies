@@ -1,0 +1,92 @@
+# Chapter compare-interfaces-and-read-warnings's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[terms]
+"TypeError" = "type error"
+"LFUCache" = "L F U cache"
+"__copy__" = "dunder copy"
+"DeprecationWarning" = "deprecation warning"
+"-W error::DeprecationWarning" = "dash W error deprecation warning"
+"warnings.filterwarnings" = "warnings dot filter warnings"
+"holidays.ABW" = "holidays dot A B W"
+"LFUCache.__setstate__" = "L F U cache dot dunder set state"
+"griffe" = "grif"
+"__main__" = "dunder main"
+"cache=None" = "cache equals none"
+"-W error::DeprecationWarning:holiday_check" = "dash W error deprecation warning, holiday check"
+"python -m pytest -W error::DeprecationWarning" = "python dash M pytest, dash W error deprecation warning"
+"-W" = "dash W"
+"conftest.py" = "conf test dot pie"
+"pyproject.toml" = "pie project dot tommel"
+"stacklevel" = "stack level"
+"FutureWarning" = "future warning"
+"if TYPE_CHECKING:" = "if type checking"
+"if True:" = "if true"
+"copy.copy" = "copy dot copy"
+"copy.deepcopy" = "copy dot deep copy"
+"cache.__copy__()" = "cache dot dunder copy"
+"import holiday_check" = "import holiday check"
+"holiday_check" = "holiday check"
+"holiday_check_two" = "holiday check two"
+"cachetools.cached" = "cash tools dot cached"
+"country_holidays" = "country holidays"
+"LRUCache" = "L R U cache"
+"~=0.109.0" = "compatible with zero point one oh nine point zero"
+"~=0.109" = "compatible with zero point one oh nine"
+">=0.109,<1" = "at least zero point one oh nine, below one"
+
+[words]
+"ast" = "A S T"
+
+[examples.signatures-by-hand]
+say = "This code reads the public names of cachetools 7.3.3 and 8.0.0 from their wheels, without running them, and compares the two lists. 8.0.0 lacks {{out:signatures-by-hand:removed}} names that 7.3.3 has, all of them special methods for copying or restoring a cache, and adds {{out:signatures-by-hand:added}}, cache info. No name in both releases changed its parameters, and the code checks that the decorator cached is one of those."
+
+[examples.copy-a-cache]
+say = "This code copies a cache that holds one city, adds a second city to the copy, and looks at the original. On cachetools 7.3.3 the original still holds {{out:copy-a-cache:items in the original, cachetools 7.3.3}} item. On 8.0.0 it holds {{out:copy-a-cache:items in the original, cachetools 8.0.0}}, while its own count says {{out:copy-a-cache:items that the original counts, cachetools 8.0.0}}. Neither run gives an error or a warning."
+
+[examples.griffe-on-every-pair]
+say = "This code runs griffe on eight pairs of releases and prints each pair's breakages by kind. The counts run from {{out:griffe-on-every-pair:phonenumbers 9.0.45 to 9.0.46}} for phonenumbers to {{out:griffe-on-every-pair:holidays 0.109 to 0.111}} for holidays, where {{out:griffe-on-every-pair:holidays 0.109 to 0.111, Public object was removed}} are objects reported as removed. For the four packages that the planner can move alone, it also prints how many lines of the plan change: from none, for cachetools, to {{out:griffe-on-every-pair:phonenumbers 9.0.45 to 9.0.46, changed lines in the plan, of 15}}, for phonenumbers."
+
+[examples.removed-names-tried]
+say = "This code takes the {{out:removed-names-tried:reported as removed}} names that griffe reports as removed from holidays 0.111 and looks each one up in the running release. {{out:removed-names-tried:still there when 0.111 runs}} are still there, and {{out:removed-names-tried:gone when 0.111 runs}} are gone. Then it changes a copy of the release so that griffe can follow all of its imports, and the breakages fall from {{out:removed-names-tried:breakages, as released}} to {{out:removed-names-tried:breakages, with the imports in plain view}}."
+
+[examples.warnings-as-errors]
+say = "This code runs the helper on cachetools 7.3.3 and 8.0.0, as a script and imported by another module, with Python's default settings and with warnings as errors. On 7.3.3, by default, the script prints the deprecation warning and the import prints nothing. With warnings as errors, both stop. On 8.0.0 every run stops with a type error."
+
+[examples.filter-by-module]
+say = "This code runs one test that imports the helper, with the filter in three places. With no filter the test passes. With the filter in a call in conftest it still passes, with exit code {{out:filter-by-module:exit code, call in conftest.py}}. With the setting in the project file, or the flag on the command line, the run stops with exit code {{out:filter-by-module:exit code, setting in pyproject.toml}}. The repaired helper, without its decorator, passes under the setting on both releases of cachetools."
+
+[examples.checks-against-changes]
+say = "This code tries five checks on four changes and prints a cell for each. Of the {{out:checks-against-changes:cells in the grid}} cells, the two version rules hold the release in {{out:checks-against-changes:held}} and let it through in {{out:checks-against-changes:let through}}. The other three checks catch the change in {{out:checks-against-changes:caught}}, miss it in {{out:checks-against-changes:missed}}, and were not run in {{out:checks-against-changes:not run}}."
+
+[[blocks]]
+section = "diff-two-interfaces"
+starts = "@cached(cache=None)"
+say = "The first two lines of the helper's function: the decorator cached, called with cache equals none, above a function that takes a country, a subdivision and a year."
+
+[[blocks]]
+section = "what-an-interface-diff-misses"
+starts = "uv pip install --no-deps"
+say = "Two commands. Each installs one release of cachetools, without its dependencies, into a folder of its own: old, then new."
+
+[[blocks]]
+section = "what-an-interface-diff-misses"
+starts = "import griffe"
+say = "A short script. It loads cachetools from the old folder and from the new one, asks griffe for the breaking changes between them, and prints each one's name and kind."
+
+[[blocks]]
+section = "turn-warnings-into-errors"
+starts = "python -W error"
+say = "A command: Python with the option dash W, error, deprecation warning, and then the name of your script."
+
+[[blocks]]
+section = "turn-warnings-into-errors"
+starts = "[tool.pytest.ini_options]"
+say = "Two lines for the project file. Under pytest's options, filter warnings holds one filter: error, for a deprecation warning, in the module holiday check."
+
+[[tables]]
+section = "which-check-catches-what"
+starts = "| Check |"
+say = "A table of five checks against four changes. The major release rule holds cachetools and the first DuckDB move, and lets holidays and the second DuckDB move through. The patch merge rule holds all but the second DuckDB move. The interface diff misses cachetools and holidays. Warnings as errors catches cachetools and misses holidays. Neither of those two was run on DuckDB. The output check misses cachetools and catches the other three."

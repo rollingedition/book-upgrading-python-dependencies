@@ -1,0 +1,52 @@
+{
+ "1.5.2": {
+  "duckdb": "1.5.2",
+  "shapes": {
+   "repeated": {
+    "error": null,
+    "returned": 3,
+    "target_rows": 3
+   },
+   "unique": {
+    "error": null,
+    "returned": 2,
+    "target_rows": 3
+   }
+  },
+  "wheel": "duckdb-1.5.2-cp313-cp313-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl",
+  "wheel_sha256": "70631c847ca918ee710ec874241b00cf9d2e5be90762cbb2a0389f17823c08f7"
+ },
+ "2.0.0": {
+  "duckdb": "2.0.0",
+  "shapes": {
+   "repeated": {
+    "error": "InvalidInputException",
+    "message": "Invalid Input Error: MERGE INTO command cannot affect the same target row more than once. A target row matched more than one source row; ensure the source rows are deduplicated or the ON condition is unique."
+   },
+   "unique": {
+    "error": null,
+    "returned": 2,
+    "target_rows": 3
+   }
+  },
+  "wheel": "duckdb-2.0.0-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+  "wheel_sha256": "ab51ec57d329d6f3df37c0287b55d71c3fc07bb54b61d1afed09104f953b1431"
+ },
+ "2.0.1": {
+  "duckdb": "2.0.1",
+  "shapes": {
+   "repeated": {
+    "error": null,
+    "returned": 3,
+    "target_rows": 3
+   },
+   "unique": {
+    "error": null,
+    "returned": 2,
+    "target_rows": 3
+   }
+  },
+  "wheel": "duckdb-2.0.1-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+  "wheel_sha256": "39ffeb136abed770a496e5592a464f18a07b1543e7ddb1ff6453215e179f1647"
+ }
+}

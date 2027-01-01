@@ -1,0 +1,7 @@
+site,country,subdiv,tz,first_visit,weeks,contact,region
+Hafen,DE,BE,Europe/Berlin,2027-01-03T02:30,12,030 23125 417,DE
+Marktplatz,DE,BE,Europe/Berlin,2027-01-11T09:00,6,49 030 23125 512,DE
+Wharf,GB,ENG,Europe/London,2027-01-05T08:30,4,020 7946 0123,GB
+Bazaar,IN,MH,Asia/Kolkata,2027-01-04T10:00,11,020 7946 0456,GB
+Lockhart,US,NY,America/New_York,2027-01-06T13:00,6,212-555-0123,US
+Quay,GB,ENG,Europe/London,2027-02-01T07:00,13,020 7946 0789,GB

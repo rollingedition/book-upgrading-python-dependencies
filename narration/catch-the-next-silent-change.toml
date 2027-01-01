@@ -1,0 +1,58 @@
+# Chapter catch-the-next-silent-change's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[examples.ordinary-tests-pass]
+say = "The code runs the planner's two ordinary tests on the old pins and on the new, then compares the two plans line by line. Both sets pass both tests, {{out:ordinary-tests-pass:tests passed, old pins}} tests each, and the plans differ on {{out:ordinary-tests-pass:changed lines in the plan, old pins against new}} lines."
+
+[examples.snapshot-by-hand]
+say = "The code stores the old pins' plan as text, runs the new pins, and compares the two line by line. The stored plan has {{out:snapshot-by-hand:lines in the stored plan}} lines. The output lists the {{out:snapshot-by-hand:changed lines, new pins against the stored plan}} that differ, each with its line number."
+
+[examples.snapshot-with-syrupy]
+say = "The code tests the whole plan through syrupy. On the old pins the first run fails, because nothing is stored yet. The update flag stores the plan, and the next run passes. On the new pins the test fails. The default diff shows {{out:snapshot-with-syrupy:new pins, stored lines in the default diff}} of the {{out:snapshot-with-syrupy:new pins, stored lines in the diff with -vv}} changed lines, and the ones it leaves out are Bazaar's visit and the query. Then the update flag accepts the whole new plan, and the next run passes."
+
+[examples.property-finds-a-misread]
+say = "The code types each of the day's {{out:property-finds-a-misread:minutes in the day}} minutes as fourteen digits and sorts what each set of pins makes of it. The old pins misread {{out:property-finds-a-misread:old pins, fourteen digits, misread}}, reject {{out:property-finds-a-misread:old pins, fourteen digits, rejected}} and read {{out:property-finds-a-misread:old pins, fourteen digits, read as typed}} as typed. The new pins reject them all. Typed the usual way, with the letter T, every minute is read as typed on both. Hypothesis reaches the same verdicts by drawing minutes, and the smallest misread that it finds is one minute past midnight."
+
+[examples.old-against-new]
+say = "The code reads the same strings on both sets of pins and counts where they disagree. On the day's {{out:old-against-new:minutes in the day}} minutes, the two releases of isoparse disagree {{out:old-against-new:isoparse, disagreements on the day's minutes}} times. All but {{out:old-against-new:of those, read as typed by the old pins}} are misreads by the old pins, and the one left is midnight. The old pins read all {{out:old-against-new:midnights of 2027, read as typed by the old pins}} midnights of 2027 as typed, and the new pins reject them. On {{out:old-against-new:generated strings}} generated strings, isoparse disagrees {{out:old-against-new:isoparse, disagreements on the generated strings}} times, and the general reader, parse, {{out:old-against-new:parse, disagreements on the generated strings}} times."
+
+[[blocks]]
+section = "store-the-plan-as-a-snapshot"
+starts = "from planner import plan"
+say = "A test file with one test. It calls the planner's plan function on the sites file, and asserts that the result equals the snapshot."
+
+[[blocks]]
+section = "store-the-plan-as-a-snapshot"
+starts = "python -m pytest test_plan.py"
+say = "Three commands: run the test, run it again with the snapshot update flag to store the plan, and run it once more."
+
+[[blocks]]
+section = "review-a-snapshot-change"
+starts = "python -m pytest test_plan.py -vv"
+say = "The same test command, with minus v v added to print the whole diff."
+
+[[blocks]]
+section = "review-a-snapshot-change"
+starts = "python -m pytest test_plan.py --snapshot-update"
+say = "The same test command, with the snapshot update flag."
+
+[[blocks]]
+section = "state-a-rule-for-every-input"
+starts = "from datetime import datetime, timedelta"
+say = "A test file with two property tests, each given a minute of the day by Hypothesis. The first types the minute as fourteen digits, reads it back with isoparse, and accepts either a rejection or the same time. The second types it with the letter T, and accepts only the same time."
+
+[[blocks]]
+section = "state-a-rule-for-every-input"
+starts = "python -m pytest test_typed_times.py"
+say = "The command that runs the two property tests."
+
+[terms]
+"dateutil" = "date util"
+"pytest" = "pie test"
+"syrupy" = "sir up ee"
+"JavaScript" = "java script"
+"-vv" = "minus v v"
+
+[words]

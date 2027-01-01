@@ -1,0 +1,57 @@
+# Chapter decide-what-merges-and-roll-out's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[examples.gate-an-update]
+say = "The code collects the evidence for each of the eight updates, and the gate gives each one a verdict. Cachetools merges with the repaired helper, and holds with the helper as it was before chapter 6. Holidays is a look without the company's dates, and merges with them. Python-dateutil holds when it's asked for alone, because nothing moves, and is a look once holidays has moved. Phonenumbers, sqlglot and XGBoost are looks. On XGBoost's list {{out:gate-an-update:XGBoost, visits changed on the list}} visits change. Idna and pygments hold, because there's no page to compare. Cachetools and holidays tried together still merge."
+
+[examples.try-the-gate]
+say = "The code takes the evidence for cachetools, which merges, and breaks it in {{out:try-the-gate:updates broken}} ways: a line with two causes, a visit added, a planner that stops, no advisory answer, last week's advisory answer, a release a day old, and no test run. The gate holds every one, and {{out:try-the-gate:broken updates that merge}} of them merge."
+
+[examples.set-the-state-holiday]
+say = "The code runs the planner four times and compares each plan with the stored one. On the new pins with no file, Bazaar's second visit is on {{out:set-the-state-holiday:Bazaar's second visit, new pins, no company dates}}. With Mar 22 added it moves to {{out:set-the-state-holiday:Bazaar's second visit, new pins, Mar 22 added}}, and with the whole file it's on {{out:set-the-state-holiday:Bazaar's second visit, new pins, the company's dates}}. On the old pins the file changes {{out:set-the-state-holiday:changed lines, old pins, the company's dates}} lines. The snapshot test on holidays 0.111 fails without the file and passes with it. Without the file, the two releases of holidays disagree about {{out:set-the-state-holiday:days of 2027 on which the releases disagree, without the file}} days of 2027 in Maharashtra, and with it about {{out:set-the-state-holiday:days of 2027 on which the releases disagree, with the file}}."
+
+[examples.run-beside]
+say = "The code runs the day's sites on the old pins and on the rollout's pins. With the compact time, the old pins print {{out:run-beside:compact row, old pins, lines}} lines and put the visit at {{out:run-beside:compact row, old pins, time of the visit}}, and the rollout's pins stop with a ValueError and print no plan. With the time retyped, both print {{out:run-beside:retyped row, rollout pins, lines}} lines with the visit at {{out:run-beside:retyped row, rollout pins, time of the visit}}, and {{out:run-beside:retyped row, changed lines}} lines differ, all of them in Germany."
+
+[examples.one-country-first]
+say = "The code runs each step: the switched countries on the rollout's pins, the others on the old pins, and the two outputs joined into one plan with one report line. The steps for India, Britain and New York each change {{out:one-country-first:India's step, changed lines}} lines. Germany's step, tried and not taken, changes {{out:one-country-first:Germany's step, changed lines}}. The code also draws the figure of sites by step."
+
+[examples.roll-back]
+say = "The code builds one environment three times: old pins, the rollout's pins, and old pins again. {{out:roll-back:changed lines after the switch}} lines change after the switch, and {{out:roll-back:changed lines after the rollback}} after the rollback. In between, dispatch would make {{out:roll-back:calls made from the switched plan}} calls, {{out:roll-back:calls to a contact that the restored plan marks INVALID}} of them to a contact that the restored plan marks as invalid. The restored plan contradicts three visits: Hafen's second, and both of Marktplatz's."
+
+[[tables]]
+section = "write-the-gate"
+starts = "| Update | Verdict | Why |"
+say = "A table of the eight updates, each with its verdict and the reason. Cachetools merges. Holidays, phonenumbers, sqlglot and XGBoost are looks. Python-dateutil, idna and pygments are holds."
+
+[[tables]]
+section = "set-the-companys-dates"
+starts = "| Run | Bazaar's second visit | Changed lines |"
+say = "A table of four runs, with the day of Bazaar's second visit and the number of changed lines. On the new pins the visit is on Mar 22 with no file, on Mar 24 with only Mar 22 added, and on Mar 23 with the whole file. On the old pins with the whole file it's on Mar 23, and no line changes."
+
+[[tables]]
+section = "switch-one-country-first"
+starts = "| Step | Sites | Changed lines | What the step tries |"
+say = "A table of the four steps. India's step switches Bazaar and tries the new holiday list with the company's dates. Britain's switches Wharf and Quay and tries the stricter reading of typed times. New York's switches Lockhart and tries nothing new. None of the three changes a line. Germany's step has Hafen and Marktplatz, and it waits, because it would change three lines."
+
+[[blocks]]
+section = "set-the-companys-dates"
+starts = "country,subdiv,day,holiday,name"
+say = "The company's file: a header and four rows, all for Maharashtra in 2027. Mar 22 is a holiday, Holi. Mar 23 isn't. Apr 18 isn't. Apr 19 is a holiday, Mahavir Janma Kalyanak."
+
+[[blocks]]
+section = "set-the-companys-dates"
+starts = "def is_day_off"
+say = "A function of one line. It looks the day up in the company's own days, and when the day isn't there it takes the library's answer."
+
+[terms]
+"Hejderup" = "Hey der up"
+"Gousios" = "goo see os"
+"Renovate" = "ren oh vate"
+
+"planner.plan(SITES)" = "planner dot plan, sites"
+"Mahavir Janma Kalyanak" = "Mah-haa-veer Jun-ma Kul-yaa-nuk"
+
+[words]

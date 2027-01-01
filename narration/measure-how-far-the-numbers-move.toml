@@ -1,0 +1,56 @@
+# Chapter measure-how-far-the-numbers-move's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[terms]
+"max_cat_to_onehot" = "max cat to one hot"
+"max_cat_to_onehot=4" = "max cat to one hot equals four"
+"reg_lambda" = "reg lambda"
+"model.get_booster()" = "model dot get booster"
+"4294967295" = "about four billion"
+
+[words]
+
+[examples.same-model-two-releases]
+say = "The code fits the company's model once on each release, with the same visits and settings, and compares the two fits. All the scores differ, the loss falls from {{out:same-model-two-releases:loss, release 3.4.1, data seed 11, training seed 0}} to {{out:same-model-two-releases:loss, release 3.5.0, data seed 11, training seed 0}}, and {{out:same-model-two-releases:visits changed, data seed 11, training seed 0}} of the 100 visits on the list change. It then counts where on the old list those visits stood: {{out:same-model-two-releases:changed visits from old ranks 1 to 50, data seed 11, training seed 0}} were in the top half."
+
+[examples.force-the-new-default]
+say = "The code first reads the setting max cat to one hot from a fit on each release. Then it forces the new value onto the old release and compares each fit with the new release's, on three sets of visits with ten fits each. Every pair of fits has identical scores. With nothing forced, {{out:force-the-new-default:control, 3.4.1 with no forcing, rows differing at four decimals, data seed 11, training seed 0}} scores differ."
+
+[[blocks]]
+section = "prove-the-default-did-it"
+starts = "import json"
+say = "The code takes a fitted model, reads the settings saved in it, and writes them in a fixed order to a file named after the XGBoost version."
+
+[examples.restore-the-old-way]
+say = "The code fits the new release twice on each set of visits, with its own default and with the recipe, and compares both with the old release. On the company's visits, {{out:restore-the-old-way:visits changed, with the recipe, data seed 11, training seed 0}} visits change with the recipe and {{out:restore-the-old-way:visits changed, without the recipe, data seed 11, training seed 0}} without it. Its last line removes the regularisation term on both releases, and then the fits match."
+
+[[tables]]
+section = "try-the-way-back"
+starts = "| Set of visits | Visits changed, new default"
+say = "A table with a row for each of the three sets of visits. It gives the visits changed with the new default and with the recipe. On every set the recipe changes fewer visits."
+
+[[tables]]
+section = "try-the-way-back"
+starts = "| Set of visits | Loss, 3.4.1"
+say = "A table with a row for each of the three sets of visits. It gives the loss on the old release, on the new one, and on the new one with the recipe. On every set the recipe's loss is higher than the new default's."
+
+[examples.seed-noise]
+say = "The code changes only the training seed, nine times on each release, and counts the visits changed from seed zero's list. Beside that it counts the visits that the upgrade changes: {{out:seed-noise:visits changed between releases, data seed 11, training seed 0}} on the company's set at seed zero. It also counts the visits that are on all ten lists of a release, and on at least one."
+
+[[tables]]
+section = "compare-with-a-new-seed"
+starts = "| Set of visits | Upgrade, at seed 0"
+say = "A table with a row for each of the three sets of visits. It gives the visits that the upgrade changes at seed zero, the range and mean that a new training seed changes on each release, and the range and mean for the upgrade over ten seeds. The numbers in a row are close to each other."
+
+[examples.decisions-that-change]
+say = "The code counts the visits on each list that really overran, for ten training seeds on each release, and compares the two releases seed by seed. On the company's set, the new release catches more for {{out:decisions-that-change:training seeds where 3.5.0 catches more, data seed 11}} of the ten seeds and fewer for {{out:decisions-that-change:training seeds where 3.5.0 catches fewer, data seed 11}}."
+
+[[tables]]
+section = "decide-what-the-move-means"
+starts = "| Set of visits | Overruns on the list, 3.4.1"
+say = "A table with a row for each of the three sets of visits. It gives the overruns on each release's list, then for how many of ten seeds the new release catches more and fewer, and how many have the lower loss. The new release catches more for most seeds on the first two sets, and the third is nearly even."
+
+[examples.average-the-scores]
+say = "The code averages each visit's scores over ten fits and lists the 100 visits with the highest averages. It does so twice on each release, with different seeds. On the company's set, the new release's two lists differ in {{out:average-the-scores:visits changed between its two averaged lists, release 3.5.0, data seed 11}} visits."

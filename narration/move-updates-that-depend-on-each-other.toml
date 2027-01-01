@@ -1,0 +1,71 @@
+# Chapter move-updates-that-depend-on-each-other's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[examples.asked-but-not-moved]
+say = "The code makes a lock on the old pins, moves the cutoff to the end of December, asks uv for a newer python-dateutil, and reads the pins again. The command exits with {{out:asked-but-not-moved:exit code of uv lock --upgrade-package python-dateutil}} and reports {{out:asked-but-not-moved:lines that report a moved pin}} moved pins. Both packages stay where they were, and uv's tree shows that python-dateutil {{out:asked-but-not-moved:newest python-dateutil, from uv tree --outdated}} exists."
+
+[examples.who-needs-dateutil]
+say = "The code opens the wheel of each old pin, keeps the lines that state a requirement on python-dateutil, and then runs uv's inverted tree on a lock of the pair. By hand it finds {{out:who-needs-dateutil:old pins that require python-dateutil, by hand}} package, holidays, and the tree names the same one."
+
+[examples.who-blocks-it]
+say = "The code starts from a lock on the old pins, holds holidays at its version, and names python-dateutil 4.0.0 in the same command. uv exits with {{out:who-blocks-it:exit code with holidays held at 0.109 and python-dateutil 4.0.0 asked for}} and gives the rule that holidays 0.109 has for python-dateutil. The code also checks that the lock file is unchanged."
+
+[examples.allowed-steps-grid]
+say = "The code checks every pair of a holidays release and a python-dateutil release against the rule that the holidays release publishes, and draws the grid. Of {{out:allowed-steps-grid:cells in the grid}} pairs, {{out:allowed-steps-grid:allowed cells}} are allowed. The step-by-step route stops on {{out:allowed-steps-grid:step-by-step path, cells it stops on}} squares, counting the first, and the single command on {{out:allowed-steps-grid:one-command path, cells it stops on}}."
+
+[examples.an-order-that-works]
+say = "The code moves holidays first and python-dateutil second, printing four pins after each step. Then it goes back to the old lock and names only python-dateutil. Both routes end at the same pins."
+
+[examples.a-pin-that-went-backwards]
+say = "The code names python-dateutil 4.0.0 while the cutoff is still in November, twice from the same lock. With no floor, uv exits with {{out:a-pin-that-went-backwards:no floor, exit code}} and moves holidays back to {{out:a-pin-that-went-backwards:no floor, holidays}}. With a floor under holidays, it exits with {{out:a-pin-that-went-backwards:with the floor, exit code}}, and both pins stay where they were."
+
+[examples.group-the-record]
+say = "The code groups the record's merged updates by book and day, and counts how many pull requests that would have saved, how large the largest group is, and how many packages the busiest day moves. It also counts the development builds and the updates that were still open."
+
+[[blocks]]
+section = "when-an-update-does-nothing"
+starts = "uv lock --upgrade-package python-dateutil"
+say = "One command: ask uv for a newer python-dateutil, without naming a version."
+
+[[blocks]]
+section = "when-an-update-does-nothing"
+starts = "uv tree --outdated"
+say = "One command that lists the packages in the lock, and marks each one that has a newer release."
+
+[[blocks]]
+section = "who-requires-whom"
+starts = "uv tree --invert"
+say = "One command that lists the packages in the lock that require python-dateutil, for every operating system, without changing the lock."
+
+[[blocks]]
+section = "find-the-rule-in-the-way"
+starts = "uv lock --dry-run"
+say = "One command that names two versions: python-dateutil at the release you want, and holidays at the release it has. It's a dry run, so uv writes nothing."
+
+[[blocks]]
+section = "move-one-thing-per-step"
+starts = "uv lock --upgrade-package 'holidays==0.111'"
+say = "Two commands, one for each step. The first names holidays 0.111, and python-dateutil must not move. The second names python-dateutil 4.0.0, and holidays must not move."
+
+[[blocks]]
+section = "group-what-moves-together"
+starts = "version: 2"
+say = "A Dependabot configuration for a uv project, checked every week. It has one group, called opentelemetry, and one pattern that matches every package whose name starts with opentelemetry and a hyphen."
+
+[[tables]]
+section = "group-what-moves-together"
+starts = "| Updates |"
+say = "A table of five kinds of update and how many pull requests each gets. Linked updates get one between them when no single move is open, and one each, in order, when a single move is. A family that pins its members exactly gets one. Successive builds of one package get one, for the newest. Everything else gets one each."
+
+[terms]
+"python-dateutil<3,>=2.9.0.post0" = "python dateutil, less than three, at least two point nine point zero point post zero"
+"python-dateutil>=2.9.0.post0,<3" = "python dateutil, at least two point nine point zero point post zero, less than three"
+"python-dateutil<3" = "python dateutil, less than three"
+"python-dateutil>=4" = "python dateutil, at least four"
+"holidays>=0.109" = "holidays, at least zero point one oh nine"
+"Updated holidays v0.109 -> v0.86" = "updated holidays, from version zero point one oh nine to version zero point eight six"
+"groupName" = "group name"
+
+[words]

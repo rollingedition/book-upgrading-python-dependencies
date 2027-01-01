@@ -1,0 +1,41 @@
+# Chapter upgrade-one-project's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[examples.plan-the-visits]
+say = "This code installs the old pins in an environment of their own, runs the planner there, and prints its plan: {{out:plan-the-visits:lines in the plan, old pins}} lines, of which {{out:plan-the-visits:visits in the plan, old pins}} are visits and the last is the report's query. Both Marktplatz visits carry a contact marked invalid, and one Bazaar visit is marked moved."
+
+[examples.upgrade-and-compare]
+say = "This code runs the planner on the old pins and on the new, and compares the two plans line by line. Both runs finish without an error. {{out:upgrade-and-compare:changed lines}} lines differ and {{out:upgrade-and-compare:lines that match}} match, and each changed line is printed twice, once for each set: one Hafen visit, two Marktplatz visits, one Bazaar visit and the query."
+
+[examples.one-bad-row]
+say = "This code writes a sites file with one row, whose first visit is typed as fourteen digits with nothing between the date and the time, and runs the planner on it with each set of pins. The old pins plan the visit for ten to ten in the evening and exit with code {{out:one-bad-row:exit code, old pins}}. The new pins print an error, that two digits were expected, and exit with code {{out:one-bad-row:exit code, new pins}}."
+
+[examples.first-upgrade-note]
+say = "This code compares the two plans field by field and draws the visits as a grid. {{out:first-upgrade-note:changed cells}} of {{out:first-upgrade-note:cells in the grid}} cells differ: one date, two U T C times, two contacts and one moved mark. It also counts the decision's conditions, {{out:first-upgrade-note:conditions}}, and its open questions, {{out:first-upgrade-note:open questions}}."
+
+[[tables]]
+section = "the-planner-and-its-pins"
+starts = "| Library | Old pins"
+say = "The six pins of each set, with the library's name, its old and new version, and what the planner uses that library for. Read each row across. Six has no new pin, and tzdata has no old one, because the new set needs tzdata where the old set needed six."
+
+[[tables]]
+section = "read-every-changed-line"
+starts = "| Changed line | For the company"
+say = "The changed lines, what each means for the company, and the library we suspect. Marktplatz's two visits are better, Bazaar's is wrong, and Hafen's visit and the query are open."
+
+[terms]
+"ISO 8601" = "I S O eight six oh one"
+"2000/84/EC" = "two thousand, slash eighty four, slash E C"
+"NANPA" = "nan pa"
+"Bundesnetzagentur" = "Bundes net agentur"
+"EUR-Lex" = "E U R Lex"
+
+[words]
+DATETRUNC = "date trunk"
+DATE_TRUNC = "date underscore trunk"
+T-SQL = "T S Q L"
+uv = "u v"
+UTC = "U T C"
+ValueError = "value error"

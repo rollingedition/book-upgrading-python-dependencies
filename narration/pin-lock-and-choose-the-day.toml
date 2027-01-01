@@ -1,0 +1,90 @@
+# Chapter pin-lock-and-choose-the-day's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[examples.resolve-by-hand]
+say = "This code gives a small resolver the pair, python-dateutil first, and prints every step. It keeps python-dateutil 4.0.0, then finds that holidays {{out:resolve-by-hand:holidays pin}} requires an older one, and takes 4.0.0 back. The same happens to 3.0.0. After {{out:resolve-by-hand:releases rejected before the fit}} rejected releases, {{out:resolve-by-hand:python-dateutil pin}} fits, and it brings six {{out:resolve-by-hand:six pin}}."
+
+[examples.renew-a-lock]
+say = "This code locks the pair at the Nov 20 cutoff and installs from the lock. Then it changes the cutoff to Dec 31, locks again and installs again, and the environment still holds {{out:renew-a-lock:installed after a later cutoff and uv lock}}. After a lock with the upgrade option, it holds {{out:renew-a-lock:installed after uv lock --upgrade}}."
+
+[examples.lock-twice]
+say = "This code locks the pair twice, each time in a new folder with its own cache, at the same cutoff. It prints the pins, then a short fingerprint of each lock file. The two fingerprints are the same, and the two files are identical."
+
+[examples.pip-and-uv-agree]
+say = "This code queries three tools for the pins at two cutoffs: pip's experimental lock command, pip's dry run with its report, and uv's compile with upgrade. All three read the same index. At each cutoff they name the same pins, and {{out:pip-and-uv-agree:tools that agree at each cutoff}} tools agree. Four pins differ between the two days."
+
+[examples.upload-timeline]
+say = "This code draws the uploads of holidays, python-dateutil and tzdata from October to the end of 2026, with the two cutoffs as vertical lines. The figure leaves out python-dateutil 2.9.0.post0 and six, because they were uploaded in 2024, before the figure's window. The code prints the newest holidays at each cutoff. The Nov 20 cutoff hides {{out:upload-timeline:holidays releases hidden by the Nov 20 cutoff}} holidays releases."
+
+[examples.lock-on-two-days]
+say = "This code locks the pair at the Nov 20 cutoff and at the Dec 31 cutoff, and prints each pin side by side. Four pins differ: holidays, python-dateutil, six and tzdata. Read the table beside it row by row."
+
+[examples.compile-over-an-old-file]
+say = "This code compiles the pair at the Nov 20 cutoff, then compiles again at Dec 31 over the same file. It does that twice: without the upgrade flag, and with it. Without the flag, the pins stay the November pins. With the flag, they move. A third compile, at Dec 31 into a new file, gives the newer holidays pin."
+
+[examples.one-wrong-digit]
+say = "This code installs the Nov 20 pins with hash checking on, and the install passes. Then it changes one digit of the holidays hash and installs again. The second install stops with exit code {{out:one-wrong-digit:exit code, one digit changed}}, and the message says hash mismatch for holidays 0.109. The first install exited with {{out:one-wrong-digit:exit code, hashes as shipped}}."
+
+[[tables]]
+section = "choose-a-cutoff-day"
+starts = "| Package | Nov 20 pin"
+say = "The four packages that differ between the two cutoffs, with the pin each cutoff gives. Read each row across. holidays moves to the newer release, python-dateutil to 4.0.0, six has no pin on Dec 31, and tzdata gets a pin on Dec 31."
+
+[[blocks]]
+section = "lock-the-same-set-twice"
+starts = "[tool.uv]"
+say = "A setting for the project's own file, in its section for uv: exclude newer, set to midnight UTC at the start of November 20, 2026."
+
+[[blocks]]
+section = "lock-the-same-set-twice"
+starts = "uv lock"
+say = "One command, u v lock."
+
+[[blocks]]
+section = "lock-the-same-set-twice"
+starts = "uv sync --locked"
+say = "One command, u v sync, with the locked option."
+
+[[blocks]]
+section = "when-a-fresh-lock-isnt-fresh"
+starts = "uv lock --upgrade"
+say = "Two commands: u v lock with the upgrade option, which moves the pins, then u v sync with the locked option, which installs them."
+
+[[blocks]]
+section = "when-a-fresh-lock-isnt-fresh"
+starts = "uv pip compile requirements.in"
+say = "Three commands that compile the same input into the same requirements file: at the November 20 cutoff, at the December 31 cutoff, and at the December 31 cutoff with the upgrade option."
+
+[[blocks]]
+section = "what-a-lock-leaves-open"
+starts = "uv pip compile requirements.in"
+say = "Two commands: compile the requirements with the generate hashes option, then install them with the require hashes option."
+
+[terms]
+"EXPERIMENTAL" = "experimental"
+"py3" = "py three"
+"TZPATH" = "T Z path"
+"NEWS" = "news"
+"gettz" = "get tee zee"
+"PEP 751" = "P E P seven fifty one"
+"pylock.toml" = "pie lock dot tee oh em ell"
+"uv" = "u v"
+"--exclude-newer" = "exclude newer"
+"--require-hashes" = "require hashes"
+"--dry-run" = "dry run"
+"--no-index" = "no index"
+"sdist" = "S dist"
+"--upgrade" = "upgrade"
+"--locked" = "locked"
+
+[words]
+"resolve-by-hand" = "resolve by hand"
+"lock-twice" = "lock twice"
+"pip-and-uv-agree" = "pip and uv agree"
+"upload-timeline" = "upload timeline"
+"lock-on-two-days" = "lock on two days"
+"compile-over-an-old-file" = "compile over an old file"
+"one-wrong-digit" = "one wrong digit"
+"renew-a-lock" = "renew a lock"

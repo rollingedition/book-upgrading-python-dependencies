@@ -1,0 +1,443 @@
+# Concepts of Upgrading Python Dependencies: each term's defining sentence, quoted from its section (writing standards W-77 to W-80).
+context = "dependency-management"
+
+[[concepts]]
+id = "dependency"
+term = "dependency"
+aliases = ["dependencies"]
+definition = "A dependency is a separately released package that a project, or another package, needs in order to work."
+section = "the-planner-and-its-pins"
+
+[[concepts]]
+id = "release"
+term = "release"
+aliases = []
+definition = "A release is one version of a package, published as one or more files that others can install."
+section = "the-planner-and-its-pins"
+
+[[concepts]]
+id = "package-index"
+term = "package index"
+aliases = []
+definition = "A package index is a server that lists the releases of many packages and offers their files to installers; PyPI is the public one for Python."
+section = "the-planner-and-its-pins"
+
+[[concepts]]
+id = "pin"
+term = "pin"
+aliases = ["version pin"]
+definition = "A pin is a rule that allows exactly one version of a package."
+section = "the-planner-and-its-pins"
+example = "read-a-version"
+
+[concepts.relations]
+close-to = ["https://rollingedition.com/concepts/artificial-intelligence/pinned-revision"]
+
+[[concepts]]
+id = "upgrade"
+term = "upgrade"
+aliases = ["dependency upgrade"]
+definition = "An upgrade is the move of a dependency from the release that a project uses to a newer one."
+section = "build-both-environments"
+example = "upgrade-and-compare"
+
+[[concepts]]
+id = "virtual-environment"
+term = "virtual environment"
+aliases = ["venv"]
+definition = "A virtual environment is a folder that points to one Python and holds the packages installed for it, apart from those of every other project on the machine."
+section = "build-both-environments"
+
+[[concepts]]
+id = "pre-release"
+term = "pre-release"
+aliases = ["prerelease"]
+definition = "A pre-release is a version published for testing ahead of a final release, such as an alpha, a beta or a release candidate. It sorts before that final release, and installers normally skip it."
+section = "take-a-version-apart"
+example = "read-a-version"
+
+[concepts.relations]
+broader = ["release"]
+
+[[concepts]]
+id = "version-specifier"
+term = "version specifier"
+aliases = ["version constraint"]
+definition = "A version specifier is the part of a requirement that says which versions of a package are allowed, written as one or more comparisons, such as `>=2.9,<4`."
+section = "take-a-version-apart"
+example = "read-a-version"
+
+[[concepts]]
+id = "semantic-versioning"
+term = "semantic versioning"
+aliases = ["SemVer"]
+definition = "Semantic versioning is a scheme that numbers releases in three parts, major, minor and patch: a new major number announces an incompatible change, a new minor number a compatible addition, and a new patch number only compatible fixes."
+section = "take-a-version-apart"
+example = "read-a-version"
+
+[concepts.relations]
+contrasts-with = ["calendar-versioning"]
+
+[[concepts]]
+id = "calendar-versioning"
+term = "calendar versioning"
+aliases = ["CalVer"]
+definition = "Calendar versioning is a scheme in which the version number is built from the release date, often with a counter. It doesn't try to say whether a release breaks anything."
+section = "take-a-version-apart"
+
+[[concepts]]
+id = "breaking-change"
+term = "breaking change"
+aliases = ["backward-incompatible change"]
+definition = "A breaking change is a change in a package that can stop code written for an earlier release from working, such as a removed function or a new required argument."
+section = "check-the-usual-advice"
+example = "griffe-on-every-pair"
+
+[concepts.relations]
+contrasts-with = ["behaviour-change"]
+
+[[concepts]]
+id = "changelog"
+term = "changelog"
+aliases = ["change log"]
+definition = "A changelog is a project's own written list of what changed in each release."
+section = "read-notes-against-behaviour"
+
+[[concepts]]
+id = "behaviour-change"
+term = "behaviour change"
+aliases = ["behavior change"]
+definition = "A behaviour change is a change in a package that leaves a call working but makes it give a different result for the same input."
+section = "read-notes-against-behaviour"
+example = "notes-against-behaviour"
+
+[[concepts]]
+id = "public-interface"
+term = "public interface"
+aliases = ["public API"]
+definition = "A public interface is the set of names in a package, with their signatures, that its maintainers offer for others to use. Anything outside it is internal, and may change without notice."
+section = "diff-two-interfaces"
+
+[[concepts]]
+id = "direct-dependency"
+term = "direct dependency"
+aliases = []
+definition = "A direct dependency is a package that a project lists among its own requirements."
+section = "a-small-resolver"
+
+[concepts.relations]
+broader = ["dependency"]
+
+[[concepts]]
+id = "transitive-dependency"
+term = "transitive dependency"
+aliases = ["indirect dependency"]
+definition = "A transitive dependency is a package that a project doesn't list, and needs only because one of its dependencies requires it."
+section = "a-small-resolver"
+
+[concepts.relations]
+broader = ["dependency"]
+
+[[concepts]]
+id = "resolver"
+term = "resolver"
+aliases = ["dependency resolver"]
+definition = "A resolver is the part of a package installer that picks one release of each package, so that every version rule stated by the project and by the packages themselves holds at once."
+section = "a-small-resolver"
+example = "pip-and-uv-agree"
+applies_to = ["uv"]
+
+[concepts.relations]
+implemented-by = [{ to = "uv", versions = ">=0.14" }]
+
+[[concepts]]
+id = "backtracking"
+term = "backtracking"
+aliases = []
+definition = "Backtracking is a resolver's way of searching: when a choice breaks a rule, it goes back to an earlier choice and tries another release there."
+section = "a-small-resolver"
+
+[concepts.relations]
+part-of = ["resolver"]
+
+[[concepts]]
+id = "lock-file"
+term = "lock file"
+aliases = ["lockfile"]
+definition = "A lock file is a generated file that records the exact version of every package a project needs, transitive dependencies included, usually with a hash of each file. Installing from it gives every machine the same versions."
+section = "lock-the-same-set-twice"
+example = "lock-twice"
+
+[[concepts]]
+id = "wheel"
+term = "wheel"
+aliases = [".whl"]
+definition = "A wheel is a Python package file that's ready to install: an installer unpacks it, with no build step."
+section = "lock-the-same-set-twice"
+
+[concepts.relations]
+contrasts-with = ["source-distribution"]
+
+[[concepts]]
+id = "source-distribution"
+term = "source distribution"
+aliases = ["sdist"]
+definition = "A source distribution, or sdist, is a package file that holds a release's source, which has to be built before it can be installed."
+section = "lock-the-same-set-twice"
+
+[[concepts]]
+id = "file-hash"
+term = "file hash"
+aliases = ["hash digest"]
+definition = "A file hash is a short fingerprint computed from a file's bytes, which changes when the bytes do. An installer with the expected hash can reject a downloaded file that doesn't match it."
+section = "lock-the-same-set-twice"
+
+[[concepts]]
+id = "resolution-cutoff"
+term = "resolution cutoff"
+aliases = ["exclude-newer", "uploaded-prior-to"]
+definition = "A resolution cutoff is a date and time given to a resolver, which then considers only files uploaded to the package index before it. It lets someone repeat a resolve later without picking up newer releases."
+section = "choose-a-cutoff-day"
+example = "lock-on-two-days"
+
+[[concepts]]
+id = "known-good-set"
+term = "known-good set"
+aliases = []
+definition = "A known-good set is a set of package versions that has been tested together and found to work, kept as the point to compare with or go back to."
+section = "rerun-the-old-pins-first"
+example = "run-the-old-set-twice"
+
+[[concepts]]
+id = "release-bisection"
+term = "release bisection"
+aliases = ["bisection"]
+definition = "Release bisection is a binary search through a package's releases for the first one that shows a change."
+section = "find-the-first-release"
+
+[[concepts]]
+id = "output-snapshot"
+term = "output snapshot"
+aliases = ["golden file"]
+definition = "An output snapshot is a stored copy of a program's output that a test compares with a new run, so that any change in the output makes the test fail."
+section = "store-the-plan-as-a-snapshot"
+example = "snapshot-with-syrupy"
+applies_to = ["syrupy"]
+
+[concepts.relations]
+implemented-by = [{ to = "syrupy", versions = ">=8.0" }]
+
+[[concepts]]
+id = "property-test"
+term = "property test"
+aliases = ["property-based test", "property-based testing"]
+definition = "A property test is a test that states a rule every result must obey and checks it on many generated inputs, where an ordinary test checks one input against one expected answer."
+section = "state-a-rule-for-every-input"
+example = "property-finds-a-misread"
+applies_to = ["hypothesis"]
+
+[concepts.relations]
+implemented-by = [{ to = "hypothesis", versions = ">=6.179" }]
+
+[[concepts]]
+id = "shrinking"
+term = "shrinking"
+aliases = ["shrink"]
+definition = "Shrinking is the step in which a property-testing tool replaces a failing input with simpler ones that still fail, until it finds nothing simpler."
+section = "state-a-rule-for-every-input"
+example = "property-finds-a-misread"
+
+[concepts.relations]
+part-of = ["property-test"]
+
+[[concepts]]
+id = "differential-test"
+term = "differential test"
+aliases = ["differential testing"]
+definition = "A differential test is a test that gives the same inputs to two versions or implementations of a program and reports where their results differ."
+section = "compare-two-releases-on-made-inputs"
+example = "old-against-new"
+
+[[concepts]]
+id = "interface-diff"
+term = "interface diff"
+aliases = ["API diff"]
+definition = "An interface diff is a list of what was added, removed or changed between the public interfaces of two releases of a package."
+section = "diff-two-interfaces"
+example = "griffe-on-every-pair"
+applies_to = ["griffe"]
+
+[concepts.relations]
+computed-from = ["public-interface"]
+implemented-by = [{ to = "griffe", versions = ">=2.5" }]
+
+[[concepts]]
+id = "deprecation-warning"
+term = "deprecation warning"
+aliases = ["DeprecationWarning"]
+definition = "A deprecation warning is a message, raised when code uses a feature that still works, to say that the feature is discouraged and likely to be removed in a later release."
+section = "who-hears-a-warning"
+example = "warnings-as-errors"
+
+[concepts.relations]
+contrasts-with = ["breaking-change"]
+
+[[concepts]]
+id = "tolerance"
+term = "tolerance"
+aliases = ["numerical tolerance"]
+definition = "A tolerance is the largest difference at which two numbers still count as equal, so that a comparison can pass over differences too small to matter."
+section = "count-changed-decisions"
+
+[concepts.relations]
+close-to = ["https://rollingedition.com/concepts/llm-evaluation/comparison-tolerance"]
+
+[[concepts]]
+id = "one-hot-split"
+term = "one-hot split"
+aliases = []
+definition = "A one-hot split is a decision-tree split on a categorical column that separates one category from all the others."
+section = "prove-the-default-did-it"
+
+[concepts.relations]
+contrasts-with = ["partition-split"]
+
+[[concepts]]
+id = "partition-split"
+term = "partition split"
+aliases = ["partition-based split"]
+definition = "A partition split is a decision-tree split on a categorical column that divides the categories into two groups, and either group can hold several."
+section = "prove-the-default-did-it"
+
+[[concepts]]
+id = "training-seed"
+term = "training seed"
+aliases = []
+definition = "A training seed is the number that fixes the random choices made while a model is fitted, such as which part of the data each step uses, so that the same fit can be repeated."
+section = "compare-with-a-new-seed"
+example = "seed-noise"
+
+[[concepts]]
+id = "prediction-churn"
+term = "prediction churn"
+aliases = []
+definition = "Prediction churn is the share of inputs that get a different prediction from two versions of a model, whichever version is right."
+section = "count-changed-decisions"
+example = "decisions-that-change"
+
+[[concepts]]
+id = "silent-no-op"
+term = "silent no-op"
+aliases = []
+definition = "A silent no-op is a command that reports success, changes nothing and doesn't say so."
+section = "when-an-update-does-nothing"
+example = "asked-but-not-moved"
+
+[[concepts]]
+id = "floor"
+term = "floor"
+aliases = ["lower bound"]
+definition = "A floor, or lower bound, is the oldest release of a package that a project accepts, written into its requirements so that a resolver can't go back past it."
+section = "move-one-thing-per-step"
+example = "a-pin-that-went-backwards"
+
+[concepts.relations]
+part-of = ["version-specifier"]
+
+[[concepts]]
+id = "update-group"
+term = "update group"
+aliases = ["grouped updates"]
+definition = "An update group is a set of dependency updates put into one pull request, instead of one pull request for each."
+section = "group-what-moves-together"
+example = "group-the-record"
+
+[[concepts]]
+id = "advisory"
+term = "advisory"
+aliases = ["security advisory"]
+definition = "An advisory is a published record of a known vulnerability in a package."
+section = "match-pins-to-advisories"
+example = "match-an-advisory"
+
+[[concepts]]
+id = "affected-range"
+term = "affected range"
+aliases = []
+definition = "An affected range is the set of versions that an advisory lists as vulnerable."
+section = "match-pins-to-advisories"
+example = "match-an-advisory"
+
+[concepts.relations]
+part-of = ["advisory"]
+
+[[concepts]]
+id = "dependency-audit"
+term = "dependency audit"
+aliases = []
+definition = "A dependency audit is a check of a project's package versions against a database of advisories, to find the versions with known vulnerabilities."
+section = "match-pins-to-advisories"
+example = "two-audits"
+applies_to = ["pip-audit"]
+
+[concepts.relations]
+computed-from = ["advisory"]
+implemented-by = [{ to = "pip-audit", versions = ">=2.10" }]
+
+[[concepts]]
+id = "cve-number"
+term = "CVE number"
+aliases = ["CVE ID", "CVE identifier"]
+definition = "A CVE number is a public identifier for one known vulnerability, given out by the CVE Program so that every database and tool can refer to the same flaw."
+section = "match-pins-to-advisories"
+
+[[concepts]]
+id = "waiting-period"
+term = "waiting period"
+aliases = ["cooldown", "minimum release age"]
+definition = "A waiting period is a set number of days between a release's upload and the first day that you accept it. It gives other people time to find a problem first."
+section = "wait-or-take-it-now"
+example = "wait-three-days"
+
+[[concepts]]
+id = "security-update"
+term = "security update"
+aliases = []
+definition = "A security update is an update taken to remove a known vulnerability, by moving a package to a version that isn't affected by it."
+section = "wait-or-take-it-now"
+example = "smallest-fix"
+
+[[concepts]]
+id = "attestation"
+term = "attestation"
+aliases = []
+definition = "An attestation is a signed statement about a file, such as which workflow built or published it. Anyone who downloads the file can check the signature, to confirm who made the statement and that it's about exactly that file."
+section = "check-where-a-file-came-from"
+
+
+[[concepts]]
+id = "shadow-run"
+term = "shadow run"
+aliases = ["shadow deployment"]
+definition = "A shadow run is a run of a new version on the same real input as the version in use, with its output compared with that version's and never acted on."
+section = "run-old-and-new-side-by-side"
+example = "run-beside"
+
+[concepts.relations]
+contrasts-with = ["staged-rollout"]
+
+[[concepts]]
+id = "staged-rollout"
+term = "staged rollout"
+aliases = ["phased rollout"]
+definition = "A staged rollout is a way to release a new version to one group of users at a time, with a check before each next group."
+section = "switch-one-country-first"
+example = "one-country-first"
+
+[[concepts]]
+id = "rollback"
+term = "rollback"
+aliases = []
+definition = "A rollback is a return to the version that was in use before a change, made when the new one turns out to be wrong."
+section = "go-back-and-see-what-stays"
+example = "roll-back"

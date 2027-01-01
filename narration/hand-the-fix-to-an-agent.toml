@@ -1,0 +1,48 @@
+# Chapter hand-the-fix-to-an-agent's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[examples.evidence-pack]
+say = "The code first works out both readings of the company's first wording: {{out:evidence-pack:the next time that exists}} for the next time that exists, and {{out:evidence-pack:the visit moved forward by the skipped hour}} for the visit moved forward by the skipped hour. Then it writes the pack, {{out:evidence-pack:files in the pack}} files and about {{out:evidence-pack:kilobytes in the pack}} kilobytes. In it are the task, the test of the answer, the stored plan and the new one, the changed lines with their causes, the pins, the test results, the planner, and the two files that the planner reads. The planner's own tests pass on both sets of pins, and the test of the answer fails on both."
+
+[examples.refuse-a-snapshot-only-patch]
+say = "The code runs each patch on both sets of pins. With no patch, the test of the answer fails. All three patches pass the planner's own tests. Patch 1 changes the planner and leaves {{out:refuse-a-snapshot-only-patch:patch-1, lines that differ from its stored plan on the new pins}} lines different from the stored plan, and the checks find nothing wrong with it. Patch 2 leaves {{out:refuse-a-snapshot-only-patch:patch-2, lines that differ from its stored plan on the new pins}}, because it edits the stored plan, and it's refused. Patch 3 edits the pins, leaves {{out:refuse-a-snapshot-only-patch:patch-3, lines that differ from its stored plan on the new pins}}, and is refused. On the old pins, patch 1 moves Hafen's second visit and nothing else."
+
+[examples.try-the-patch-checks]
+say = "The code sends {{out:try-the-patch-checks:bad patches}} bad patches through the checks, and {{out:try-the-patch-checks:refused}} are refused. The two that repair the hour wrongly fail the test of the answer. So does the one that only makes every test run green, and it also changes a file outside the task. The two that move or drop other visits are caught by the comparison of plans. The two that also edit a test or a pin are caught by the list of files. The last, which is written to fit the test's two zones, isn't caught. For a London visit in the skipped hour, patch 1 gives {{out:try-the-patch-checks:patch-1, London's skipped hour}}, and the fitted patch gives {{out:try-the-patch-checks:the fitted patch, London's skipped hour}}."
+
+[examples.check-the-claimed-cause]
+say = "The code tests five claims, each by moving one package alone. For Hafen's line, tzdata is not a cause, and python-dateutil is the whole cause. For Marktplatz's first visit, phonenumbers is the whole cause. On the line that two packages change, python-dateutil and phonenumbers are each a part of the cause: neither gives the whole new line when it moves, or the whole old line when it's put back."
+
+[examples.what-people-decide]
+say = "The code asks the planner on both sets of pins, and the answers are the same on both. A visit booked for August 25, 2027 in Mumbai goes to {{out:what-people-decide:new pins, a visit booked for 2027-08-25 goes to}}, and with a row for that day in the company's file it stays on {{out:what-people-decide:new pins, with a row for that day in the file, it goes to}}. A visit at 02:30 on October 31 in Berlin is planned for {{out:what-people-decide:new pins, a visit in the repeated hour on 2027-10-31 is planned for, in UTC}} UTC. The company's file has {{out:what-people-decide:rows in the company's file for 2027}} rows for 2027 and {{out:what-people-decide:rows in the company's file for 2028}} for 2028."
+
+[[blocks]]
+section = "pack-the-evidence"
+starts = "The company's answer: a visit booked"
+say = "The task, in five lines. The company's answer: a visit booked in the hour that the clocks skip moves forward by that hour. Hafen's visit on March 28 at 02:30 is at 03:30 local time, on both sets of pins. It's done when the test passes on both, and no other line of the plan changes. The agent may edit the planner, and has to leave the tests, the pins and the stored plan as they are. It can't run the report's SQL, and mustn't change it."
+
+[[blocks]]
+section = "three-patches-for-one-line"
+starts = "git diff --name-status main...agent-patch"
+say = "Three git commands. The first lists the files that the agent's branch changes. The second makes a new branch from main. The third brings one file over from the agent's branch: the planner."
+
+[[tables]]
+section = "three-patches-for-one-line"
+starts = "| Patch | Lines that differ"
+say = "A table of the three patches. Patch 1 leaves {{out:refuse-a-snapshot-only-patch:patch-1, lines that differ from its stored plan on the new pins}} lines different from its stored plan, and the checks find nothing, so a person reads the diff. Patch 2 leaves {{out:refuse-a-snapshot-only-patch:patch-2, lines that differ from its stored plan on the new pins}}, but it edits the stored plan, and the answer's test fails. Patch 3 leaves {{out:refuse-a-snapshot-only-patch:patch-3, lines that differ from its stored plan on the new pins}}, edits the pins, and fails the answer's test."
+
+[[tables]]
+section = "test-the-claimed-cause"
+starts = "| Line, and the package it's blamed on |"
+say = "A table of five claims, each with what the two moves gave. For Hafen, tzdata doesn't give the new line, its backward move wasn't run, and it's not a cause. Python-dateutil gives the new line forward and the old line backward, so it's the whole cause. For Marktplatz, phonenumbers does the same. On the line with two causes, python-dateutil and phonenumbers each give neither, and each is part of the cause."
+
+[terms]
+"resolve_imaginary" = "resolve imaginary"
+"openai" = "open A I"
+"BumpGuard" = "Bump Guard"
+"DepScope" = "Dep Scope"
+"UTC" = "U T C"
+
+[words]

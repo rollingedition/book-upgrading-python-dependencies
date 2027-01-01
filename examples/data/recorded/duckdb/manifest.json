@@ -1,0 +1,11 @@
+{
+ "script": "recordings/record_duckdb.py",
+ "model": "none: DuckDB runs SQL, no model",
+ "model_version": "duckdb 1.5.2, 2.0.0, 2.0.1",
+ "prompt_sha256": "21ad84ee7d9e408c6b4037d4a9c0dd00c4f4e679e57a5391b347bb3c72aeda36",
+ "created": "2026-12-31",
+ "outputs": [
+  "probe.py",
+  "results.json"
+ ]
+}

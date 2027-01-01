@@ -1,0 +1,34 @@
+# Readings that every chapter shares. A reading that two or more chapters need goes here, and its copies come out of
+# the chapters' own files: the book's lexicon wins over a chapter's, and a chapter keeps only the readings that one
+# chapter uses. Digits are read digit by digit, zero as "zero" in a phone number, and "oh" in a version or a clock.
+
+[terms]
+"PyPI" = "pie pee eye"
+"SHA-256" = "S H A two fifty six"
+"DuckDB" = "duck dee bee"
+"INVALID" = "invalid"
+"cachetools" = "cash tools"
+"python-dateutil" = "python date util"
+"sqlglot" = "sequel glot"
+"tzdata" = "tee zee data"
+"phonenumbers" = "phone numbers"
+"XGBoost" = "X G boost"
+"minimumReleaseAge" = "minimum release age"
+"isoparse" = "eye so parse"
+".python-version" = "dot python version"
+
+# Clock readings: 24:00 is the end of the day, not a number.
+"24:00" = "midnight at the end of the day"
+
+# Phone numbers, read digit by digit. The numbers are invented, from blocks kept for fiction.
+"+493023125512" = "plus four nine, three zero, two three one two five, five one two"
+"49 030 23125 512" = "four nine, zero three zero, two three one two five, five one two"
+"+442079460789" = "plus four four, two zero, seven nine four six, zero seven eight nine"
+"020 7946 0789" = "zero two zero, seven nine four six, zero seven eight nine"
+"020 7946 0000 to 0999" = "zero two zero, seven nine four six, zero zero zero zero to zero nine nine nine"
+
+# Versions of holidays, read digit by digit: "0.109" is "zero point one oh nine", as the book says it on the page.
+"0.109" = "zero point one oh nine"
+"0.110" = "zero point one one oh"
+"0.111" = "zero point one one one"
+"0.86" = "zero point eight six"

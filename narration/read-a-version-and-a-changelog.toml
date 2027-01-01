@@ -1,0 +1,65 @@
+# Chapter read-a-version-and-a-changelog's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[examples.read-a-version]
+say = "This code compares the old and new pins of the five libraries that the planner imports, and names the first number that moved in each. The phone library's is a patch, holidays and sqlglot move by a minor number, and python-dateutil and cachetools by a major one. Then it sorts nine point nine and nine point ten twice: as text, nine point ten comes first, and as versions it comes last. It ends with five versions that nobody published, in order from development build to post release, and five checks of which versions a rule allows."
+
+[examples.jump-against-change]
+say = "This code reads the update record and counts the releases at each size of jump, how many of them changed an example, and an interval around each share. Of {{out:jump-against-change:patch releases}} patch releases, {{out:jump-against-change:patch changed an example}} changed an example, and of {{out:jump-against-change:minor releases}} minor releases, {{out:jump-against-change:minor changed an example}} did. It also counts the patch releases that changed an example on a patch jump: {{out:jump-against-change:patch releases that changed an example on a patch jump}}."
+
+[examples.notes-against-behaviour]
+say = "This code reads recorded results, so no DuckDB runs. For three versions of DuckDB it prints what the merge statement did with a source that repeats a row's key, and with one that doesn't. Version two point zero point zero stopped with an error on the repeat. The versions before and after it returned three, one more than the number of rows that the statement touched."
+
+[examples.changed-files-or-behaviour]
+say = "This code takes each pull request that changed an example and files it under its strongest cause. Of {{out:changed-files-or-behaviour:updates with changed files}}, {{out:changed-files-or-behaviour:updates by cause, library}} trace to a library, {{out:changed-files-or-behaviour:updates by cause, version line only}} changed only a printed version, and {{out:changed-files-or-behaviour:updates by cause, ours}} was our own edit. Then it lists the packages that each one moved, and marks those whose part in the change is unclear."
+
+[[blocks]]
+section = "read-notes-against-behaviour"
+starts = "MERGE INTO target USING src"
+say = "The statement matches rows of the source to rows of the target by their I D. Where a row matches, it updates the target's value, and where none does, it inserts the source row."
+
+[[tables]]
+section = "check-the-usual-advice"
+starts = "| Smallest jump | Releases |"
+say = "A row for each size of jump: patch, minor, major and other. Each gives the number of releases, how many changed an example, that number as a share, and the share's 95 percent interval. The patch and minor intervals are almost the same, and the major one is much wider."
+
+[[tables]]
+section = "check-the-usual-advice"
+starts = "| Smallest jump | Releases traced to a library |"
+say = "The releases that we traced to a library, by the size of the jump: six patches, among them phonenumbers and DuckDB, five minor releases, two of them of sqlglot, and one major, tokenizers one point zero."
+
+[[tables]]
+section = "read-notes-against-behaviour"
+starts = "| DuckDB version |"
+say = "The three DuckDB versions in rows, and two columns for the MERGE statement: one where a target row matched two source rows, and one where none did. Read across each row. Only the 2.0.0 row shows an error in the first column; the other two versions return a count in both."
+
+[[tables]]
+section = "changed-files-or-changed-behaviour"
+starts = "| What the diff showed |"
+say = "Three causes, how many updates had each, and one instance. Most trace to a library, two changed only a printed version, and one was our own edit."
+
+[terms]
+"PEP 440" = "P E P four forty"
+"CalVer" = "cal ver"
+"OpenTelemetry" = "open telemetry"
+">=2.9,<4" = "greater than or equal to two point nine, less than four"
+"3.0.0rc1" = "three point zero point zero R C one"
+"~=" = "tilde equals"
+"~=2.9" = "tilde equals two point nine"
+"~=9.0.45" = "tilde equals nine point zero point forty-five"
+"DE" = "D E"
+"2.9.0rc1" = "two point nine point zero R C one"
+"2.9.0.dev1" = "two point nine point zero dev one"
+"2.9.0.post0" = "two point nine point zero post zero"
+"2.9.0.post1" = "two point nine point zero post one"
+"0.67b2" = "zero point six seven B two"
+"deltalake" = "delta lake"
+"rapidocr" = "rapid O C R"
+"xgboost-cpu" = "X G boost C P U"
+"Maven" = "Maven"
+"1.x" = "the one point x line"
+
+[words]
+MERGE = "merge"

@@ -1,0 +1,11 @@
+--- a/lib/planner.py
++++ b/lib/planner.py
+@@ -93,7 +93,7 @@
+     lines = []
+     for when in rrule(WEEKLY, interval=int(row["weeks"]), dtstart=first, until=QUARTER_END):
+         day = off_holidays(when.date(), row["country"], row["subdiv"], company_days)
+-        local = datetime.combine(day, first.time(), tzinfo=local_zone)
++        local = tz.resolve_imaginary(datetime.combine(day, first.time(), tzinfo=local_zone))
+         utc = local.astimezone(timezone.utc)
+         moved = "" if day == when.date() else " moved"
+         lines.append(

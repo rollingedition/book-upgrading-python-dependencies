@@ -1,0 +1,11 @@
+--- a/lib/envs.py
++++ b/lib/envs.py
+@@ -26,7 +26,7 @@
+ # included: python-dateutil 2.9.0.post0 needs six; python-dateutil 4.0.0 needs tzdata and no longer needs six.
+ PINS = {
+     "old": {"holidays": "0.109", "python-dateutil": "2.9.0.post0", "six": "1.17.0",
+-            "phonenumbers": "9.0.45", "sqlglot": "30.31.0", "cachetools": "7.3.3"},
++            "phonenumbers": "9.0.45", "sqlglot": "30.31.0", "cachetools": "7.3.3", "tzdata": "2026.6"},
+     "new": {"holidays": "0.111", "python-dateutil": "4.0.0", "tzdata": "2026.6",
+             "phonenumbers": "9.0.46", "sqlglot": "30.36.0", "cachetools": "8.0.0"},
+     # Chapter 4's second reference: the old set, with only holidays moved.

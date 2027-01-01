@@ -1,0 +1,11 @@
+package,version,asked_on,record_ids
+cachetools,8.0.0,2026-12-31,none
+holidays,0.111,2026-12-31,none
+python-dateutil,4.0.0,2026-12-31,none
+tzdata,2026.6,2026-12-31,none
+phonenumbers,9.0.46,2026-12-31,none
+sqlglot,30.36.0,2026-12-31,none
+xgboost,3.5.0,2026-12-31,none
+xgboost-cpu,3.5.0,2026-12-31,none
+idna,3.15,2026-12-31,none
+pygments,2.20.0,2026-12-31,none

@@ -1,0 +1,11 @@
+slug = "upgrading-python-dependencies"
+title = "Upgrading Python Dependencies"
+summary = "Teaches how to upgrade Python dependencies on a written rule: pins and locks, tracing each changed output to its package, snapshot tests, model changes, security updates, staged rollout and checking a coding agent's patch, on one small visit planner."
+status = "live"
+level = "in-practice"
+reader = "For Python developers who own a project's dependencies and maintain them by hand or with a bot."
+skills = ["dependency-management"]
+line = "main"
+core_libraries = ["python-dateutil", "holidays", "phonenumbers", "sqlglot", "cachetools"]
+expert_reviewer = ""
+sponsor = ""

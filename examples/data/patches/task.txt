@@ -1,0 +1,5 @@
+The company's answer: a visit booked in the hour that the clocks skip moves forward by that hour.
+Hafen's visit on 2027-03-28 at 02:30 is at 03:30 local time, which is 01:30 UTC, on the old pins and the new.
+Done when: test_missing_hour.py passes on both sets of pins, and no other line of the plan changes.
+You may edit: lib/planner.py. Leave the tests, the pins and the stored plan as they are.
+You can't run: the report's SQL, because we have no SQL Server. Don't change it.

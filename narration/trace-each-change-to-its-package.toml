@@ -1,0 +1,40 @@
+# Chapter trace-each-change-to-its-package's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[examples.run-the-old-set-twice]
+say = "This code runs the old pins twice, once under each of two hash seeds, and compares the two plans line by line. The plan has {{out:run-the-old-set-twice:lines in the plan}} lines, and {{out:run-the-old-set-twice:changed lines, seed 0 against seed 1}} of them differ between the seeds."
+
+[examples.one-at-a-time]
+say = "This code moves one package at a time and compares each plan with the plan it started from. phonenumbers changes {{out:one-at-a-time:changed lines, phonenumbers 9.0.46 alone}} lines, holidays changes {{out:one-at-a-time:changed lines, holidays 0.111 alone}} line, sqlglot changes {{out:one-at-a-time:changed lines, sqlglot 30.36.0 alone}} line, and cachetools changes none. python-dateutil, moved from a set with holidays at 0.111, changes {{out:one-at-a-time:changed lines, python-dateutil 4.0.0 alone, with holidays at 0.111}} line, and tzdata added by itself changes none. Then the code runs the full upgrade: {{out:one-at-a-time:changed lines, old pins against new pins}} lines change, and {{out:one-at-a-time:of those, reproduced by exactly one move}} of them are reproduced by exactly one move."
+
+[examples.bisect-releases]
+say = "This code runs each listed release of a changed line's package, in order, and reports the first one that changes the line. That is holidays 0.111 for Bazaar, python-dateutil 3.0.0 for Hafen, phonenumbers 9.0.46 for Marktplatz and sqlglot 30.32.0 for the report. The later releases of python-dateutil and sqlglot change the same lines, so the change stays."
+
+[examples.one-file-back]
+say = "This code counts the package files that differ between two phonenumbers releases, {{out:one-file-back:package files in both releases that differ}}, and then swaps one of them, Germany's data. With the old file in the new release, {{out:one-file-back:changed lines, 9.0.46 with the 9.0.45 file restored}} lines change. With the new file in the old release, {{out:one-file-back:changed lines, 9.0.45 with the 9.0.46 file put in}} lines change, as they do in the full release. Last, it tries the digits of Marktplatz's contact on each file's first pattern: the old pattern accepts them, and the new one doesn't."
+
+[examples.two-causes-one-line]
+say = "This code plans one visit with a contact from another site. phonenumbers alone changes the contact, python-dateutil alone changes the time, and holidays alone changes neither. The two together, with holidays at 0.111, give the same line as the new pins."
+
+[[tables]]
+section = "find-the-first-release"
+starts = "| Changed line | Reference"
+say = "Each changed line, the reference it was searched from, the releases tried against it in order, and the first of them that changes the line. Read each first release as first among the releases tried."
+
+[[blocks]]
+section = "rerun-the-old-pins-first"
+starts = "PYTHONHASHSEED=0 python planner.py >"
+say = "Three commands: run the planner under hash seed 0 and under hash seed 1, saving each plan to a file, then compare the two files with diff. An empty diff is the result you want."
+
+[[blocks]]
+section = "move-one-package-at-a-time"
+starts = "uv venv one-move"
+say = "Four commands: make an environment, install the copied pins file into it, run the planner there under hash seed 0, and compare its plan with the old pins' plan."
+
+[terms]
+"seed0.txt" = "seed zero dot text"
+"PEP 495" = "P E P four nine five"
+"TRUNC" = "trunk"
+"phonenumbers/data/region_DE.py" = "phone numbers, data, region D E dot pie"

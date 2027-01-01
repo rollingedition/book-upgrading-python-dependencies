@@ -1,0 +1,80 @@
+# Chapter take-a-security-update's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[examples.match-an-advisory]
+say = "The code matches the two old pins against the frozen copy of the advisory records, the way an audit does. For idna 3.3 it finds {{out:match-an-advisory:idna 3.3, records matched}} records for {{out:match-an-advisory:idna 3.3, advisories behind them (CVE ids)}} CVEs. For pygments 2.7.4 it finds {{out:match-an-advisory:pygments 2.7.4, records matched}} records for {{out:match-an-advisory:pygments 2.7.4, advisories behind them (CVE ids)}} CVEs. For CVE-2022-40896 the two records name different fixed releases: {{out:match-an-advisory:CVE-2022-40896, GHSA record fixed in}} and {{out:match-an-advisory:CVE-2022-40896, PYSEC record fixed in}}."
+
+[[tables]]
+section = "match-pins-to-advisories"
+starts = "| Pin | Record | Fixed in |"
+say = "A table with one row for each of the eight records, giving the pin, the record's identifier and the release that record says is fixed. Each fixed release is printed by the example."
+
+[examples.two-audits]
+say = "The code runs both audits on the old pins of idna and pygments, against a copy of the OSV service on this machine. It prints the version of each tool, then what each one reports: uv audit lists {{out:two-audits:uv audit, advisories}} advisories, and pip-audit lists {{out:two-audits:pip-audit, rows}} rows, with {{out:two-audits:pip-audit, distinct advisory ids in its rows}} distinct identifiers among them. Both exit with 1, which means each found something."
+
+[[tables]]
+section = "why-two-audits-disagree"
+starts = "| Tool | What it prints | Count | Exit code |"
+say = "A table with one row for each tool: what one printed entry stands for, how many it printed, and its exit code."
+
+[examples.audit-what-is-installed]
+say = "The code gives pip-audit four things to read, and prints how many packages it read, its rows and its exit code. A list of two packages is clean, and so is the same list with an invented package added. The environment, which also holds pygments 2.7.4, gives {{out:audit-what-is-installed:the environment, rows}} rows for {{out:audit-what-is-installed:the environment, distinct advisories}} advisories. A folder that doesn't exist is clean too, with {{out:audit-what-is-installed:a folder that doesn't exist, packages read}} packages read. Then uv audit reads the report builder's lock against two dates of the frozen records. It finds {{out:audit-what-is-installed:uv audit, records before the cutoff, advisories}} advisories in the records published before the first day of 2026, and {{out:audit-what-is-installed:uv audit, all records, advisories}} in all of them."
+
+[[tables]]
+section = "when-a-clean-audit-means-little"
+starts = "| pip-audit was given | Packages read |"
+say = "A table with one row for each thing that pip-audit was given to read: the list, the list with an invented package, the environment and a folder that doesn't exist. Each row gives the packages read, the rows printed and the exit code. Only the environment has any rows, and only it exits with 1."
+
+[examples.a-cutoff-hides-a-fix]
+say = "The code locks idna under a cutoff of May 1, 2026, which is older than the fix. Asking for a newer idna exits with {{out:a-cutoff-hides-a-fix:ask for a newer idna, exit code}} and stays on {{out:a-cutoff-hides-a-fix:ask for a newer idna, idna in the lock}}. An exemption on the command line takes {{out:a-cutoff-hides-a-fix:exempt on the command line, idna in the lock}}, and the next plain lock goes back to {{out:a-cutoff-hides-a-fix:the next plain uv lock, idna in the lock}}. With the exemption in the project file, a plain lock keeps {{out:a-cutoff-hides-a-fix:a plain uv lock after that, idna in the lock}}. After the cutoff moves to the end of the year, an exemption left in place still holds idna at {{out:a-cutoff-hides-a-fix:cutoff moved on, exemption left in, idna in the lock}}, and without it idna moves to {{out:a-cutoff-hides-a-fix:cutoff moved on, exemption deleted, idna in the lock}}."
+
+[[tables]]
+section = "wait-or-take-it-now"
+starts = "| Step | Exit code | idna in the lock |"
+say = "A table with one row for each step: asking for a newer idna, asking for 3.15 by number, the same with an exemption on the command line, a plain lock run next, and a plain lock with the exemption in the project file. Each row gives the exit code and the idna in the lock. Only asking by number, without an exemption, stops with an error."
+
+[[blocks]]
+section = "why-two-audits-disagree"
+starts = "uv audit --frozen --preview-features"
+say = "The command audits the lock file as it stands, with uv's experimental audit."
+
+[[blocks]]
+section = "when-a-clean-audit-means-little"
+starts = "uvx pip-audit@2.10.1 --path"
+say = "The command runs pip-audit on the folder where the project's own packages are installed, and prints the result as JSON, which lists every package that it read."
+
+[[blocks]]
+section = "take-the-smallest-fix"
+starts = "uv add idna==3.15"
+say = "Two commands, one after the other. The first moves idna to its smallest fix, 3.15, and the second moves pygments to its smallest fix, 2.20.0."
+
+[[blocks]]
+section = "wait-or-take-it-now"
+starts = "[project]"
+say = "The project file requires idna 3.15 or later. It sets the cutoff to May 1, 2026, and gives idna a later cutoff of its own, May 13, 2026."
+
+[examples.smallest-fix]
+say = "The code finds the smallest fix for each pin, over every final release in the frozen release table. For idna 3.3 it checks {{out:smallest-fix:idna, final releases in the table}} final releases and finds {{out:smallest-fix:idna, smallest fix above 3.3}}. For pygments 2.7.4 it checks {{out:smallest-fix:pygments, final releases in the table}} final releases and finds {{out:smallest-fix:pygments, smallest fix above 2.7.4}}. It draws each package's releases on a line, with a bar for each advisory over the releases it covers, and the square marks the smallest fix."
+
+[examples.wait-three-days]
+say = "The code counts, for idna, for pygments and for both together, the final releases that have a newer one, and how many of those had the newer one uploaded less than three days after them. For idna that is {{out:wait-three-days:idna, of which the newer one came within three days}} of {{out:wait-three-days:idna, final releases that have a newer one}}. For pygments it is {{out:wait-three-days:pygments, of which the newer one came within three days}} of {{out:wait-three-days:pygments, final releases that have a newer one}}."
+
+[[tables]]
+section = "wait-or-take-it-now"
+starts = "| Package | Final releases with a newer one |"
+say = "A table with one row for idna, one for pygments and one for both together. Each row gives the number of final releases that have a newer one, and the number of those whose newer one was uploaded within three days."
+
+[terms]
+"OSV" = "O S V"
+"CVE" = "C V E"
+"CVEs" = "C V Es"
+"GHSA" = "G H S A"
+"PYSEC" = "P Y S E C"
+"METADATA" = "meta data"
+"arXiv" = "archive"
+"PEP" = "P E P"
+"vulnerabilityAlerts" = "vulnerability alerts"
+
+[words]
