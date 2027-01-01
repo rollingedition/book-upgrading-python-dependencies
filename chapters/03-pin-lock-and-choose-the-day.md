@@ -40,7 +40,7 @@ A release can also state which Python it needs, and python-dateutil 4.0.0 does. 
 
 ## Lock twice, get the same bytes {#lock-the-same-set-twice}
 
-A **lock file** is a generated file that records the exact version of every package a project needs, transitive dependencies included, usually with a hash of each file. Installing from it gives every machine the same versions. For each version, uv's lock lists the files that it may be installed from, and they come in two kinds. A **wheel** is a Python package file that's ready to install: an installer unpacks it, with no build step. A **source distribution**, or sdist, is a package file that holds a release's source, which has to be built before it can be installed.
+A **lock file** is a generated file that records the exact version of every package a project needs, transitive dependencies included, usually with a hash of each file. Machines with the same platform and Python version that install from it get the same versions. For each version, uv's lock lists the files that it may be installed from, and they come in two kinds. A **wheel** is a Python package file that's ready to install: an installer unpacks it, with no build step. A **source distribution**, or sdist, is a package file that holds a release's source, which has to be built before it can be installed.
 
 Each file is listed with its hash. A **file hash** is a short fingerprint computed from a file's bytes, which changes when the bytes do. An installer with the expected hash can reject a downloaded file that doesn't match it. uv makes that comparison before it installs anything from the lock.
 

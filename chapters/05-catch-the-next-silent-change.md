@@ -24,7 +24,7 @@ This matters most where a bot opens the upgrade and a passing run is all that a 
 
 ## Store the plan as a snapshot {#store-the-plan-as-a-snapshot}
 
-[The planner's ordinary tests](#why-the-tests-stayed-green) each hold one answer. The test that we want holds all of them: it stores the plan once and compares every later plan with it. An **output snapshot** is a stored copy of a program's output that a test compares with a new run, so that any change in the output makes the test fail. By hand, it's a text file and a comparison line by line.
+[The planner's ordinary tests](#why-the-tests-stayed-green) each hold one answer. The test that we want holds all of them: it stores the plan once and compares every later plan with it. An **output snapshot** is a stored copy of a program's output that a test compares with a new run, so that a change in the output makes the test fail, unless the test allows for it. By hand, it's a text file and a comparison line by line.
 
 [Example: snapshot-by-hand](../examples/snapshot-by-hand.py)
 

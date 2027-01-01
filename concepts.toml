@@ -71,7 +71,7 @@ example = "read-a-version"
 id = "semantic-versioning"
 term = "semantic versioning"
 aliases = ["SemVer"]
-definition = "Semantic versioning is a scheme that numbers releases in three parts, major, minor and patch: a new major number announces an incompatible change, a new minor number a compatible addition, and a new patch number only compatible fixes."
+definition = "Semantic versioning is a scheme that numbers releases in three parts, major, minor and patch: a new major number announces an incompatible change, a new minor number a compatible addition, and a new patch number only compatible fixes. The promise starts at 1.0.0: before it, any release may break code."
 section = "take-a-version-apart"
 example = "read-a-version"
 
@@ -107,7 +107,7 @@ section = "read-notes-against-behaviour"
 id = "behaviour-change"
 term = "behaviour change"
 aliases = ["behavior change"]
-definition = "A behaviour change is a change in a package that leaves a call working but makes it give a different result for the same input."
+definition = "A behaviour change is a change in a package that leaves a call working but makes it give a different result for the same input. It can break code that relied on the old result, without raising an error."
 section = "read-notes-against-behaviour"
 example = "notes-against-behaviour"
 
@@ -164,7 +164,7 @@ part-of = ["resolver"]
 id = "lock-file"
 term = "lock file"
 aliases = ["lockfile"]
-definition = "A lock file is a generated file that records the exact version of every package a project needs, transitive dependencies included, usually with a hash of each file. Installing from it gives every machine the same versions."
+definition = "A lock file is a generated file that records the exact version of every package a project needs, transitive dependencies included, usually with a hash of each file. Machines with the same platform and Python version that install from it get the same versions."
 section = "lock-the-same-set-twice"
 example = "lock-twice"
 
@@ -219,7 +219,7 @@ section = "find-the-first-release"
 id = "output-snapshot"
 term = "output snapshot"
 aliases = ["golden file"]
-definition = "An output snapshot is a stored copy of a program's output that a test compares with a new run, so that any change in the output makes the test fail."
+definition = "An output snapshot is a stored copy of a program's output that a test compares with a new run, so that a change in the output makes the test fail, unless the test allows for it."
 section = "store-the-plan-as-a-snapshot"
 example = "snapshot-with-syrupy"
 applies_to = ["syrupy"]
@@ -306,14 +306,14 @@ contrasts-with = ["partition-split"]
 id = "partition-split"
 term = "partition split"
 aliases = ["partition-based split"]
-definition = "A partition split is a decision-tree split on a categorical column that divides the categories into two groups, and either group can hold several."
+definition = "A partition split is a decision-tree split on a categorical column that divides the categories into two groups of any size."
 section = "prove-the-default-did-it"
 
 [[concepts]]
 id = "training-seed"
 term = "training seed"
 aliases = []
-definition = "A training seed is the number that fixes the random choices made while a model is fitted, such as which part of the data each step uses, so that the same fit can be repeated."
+definition = "A training seed is the number that starts the random choices made while a model is fitted, such as which part of the data each step uses. With the same data, settings, software and hardware, the same seed usually repeats the fit."
 section = "compare-with-a-new-seed"
 example = "seed-noise"
 
