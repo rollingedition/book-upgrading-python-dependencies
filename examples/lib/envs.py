@@ -164,7 +164,7 @@ def run_with_flags(python: Path, flags: list[str], target: list[str], timeout: i
     """
     with tempfile.TemporaryDirectory(prefix="examples-") as tmp:
         copy = Path(tmp) / "examples"
-        shutil.copytree(EXAMPLES, copy, ignore=shutil.ignore_patterns("__pycache__", "wheels", ".pytest_cache"))
+        shutil.copytree(EXAMPLES, copy, ignore=shutil.ignore_patterns("__pycache__", "wheels", ".pytest_cache", ".tmp"))
         env = dict(os.environ)
         env.setdefault("PYTHONHASHSEED", "0")
         env["PYTHONDONTWRITEBYTECODE"] = "1"
@@ -181,7 +181,7 @@ def run_in_env(python: Path, script: str, args: list[str] | None = None, timeout
     """
     with tempfile.TemporaryDirectory(prefix="examples-") as tmp:
         copy = Path(tmp) / "examples"
-        shutil.copytree(EXAMPLES, copy, ignore=shutil.ignore_patterns("__pycache__", "wheels", ".pytest_cache"))
+        shutil.copytree(EXAMPLES, copy, ignore=shutil.ignore_patterns("__pycache__", "wheels", ".pytest_cache", ".tmp"))
         env = dict(os.environ)
         env.setdefault("PYTHONHASHSEED", "0")
         env["PYTHONDONTWRITEBYTECODE"] = "1"
