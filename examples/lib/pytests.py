@@ -16,7 +16,7 @@ from lib import envs
 
 def copy_examples(dest: Path) -> Path:
     """A copy of examples/ at dest (which must not exist yet), for tests that write a snapshot beside themselves."""
-    shutil.copytree(envs.EXAMPLES, dest, ignore=shutil.ignore_patterns("__pycache__", "wheels", ".pytest_cache"))
+    shutil.copytree(envs.EXAMPLES, dest, ignore=shutil.ignore_patterns("__pycache__", "wheels", ".pytest_cache", ".tmp"))
     return dest
 
 
